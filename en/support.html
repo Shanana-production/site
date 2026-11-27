@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shanana Production — Support</title>
+<meta name="description" content="Help, FAQ and contact for Shanana Tools; sending the RDM log.">
+<meta name="theme-color" content="#0D0E11">
+<link rel="canonical" href="https://shanana-production.fr/en/support.html">
+<link rel="alternate" hreflang="fr" href="https://shanana-production.fr/support.html">
+<link rel="alternate" hreflang="en" href="https://shanana-production.fr/en/support.html">
+<link rel="alternate" hreflang="x-default" href="https://shanana-production.fr/support.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shanana Production">
+<meta property="og:title" content="Shanana Production — Support">
+<meta property="og:description" content="Help, FAQ and contact for Shanana Tools; sending the RDM log.">
+<meta property="og:url" content="https://shanana-production.fr/en/support.html">
+<meta property="og:locale" content="en_GB">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script src="/assets/js/config.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#contenu">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/en/">
+      <img class="brand-icon" src="/assets/img/logo.svg" alt="" width="40" height="40">
+      <span class="wordmark"><b>SHANANA</b><span>PRODUCTION</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="site-nav" id="site-nav" aria-label="Menu">
+      <ul>
+        <li><a href="/en/features.html">Features</a></li><li><a href="/en/hardware.html">Hardware</a></li><li><a href="/en/install.html">Install</a></li><li><a href="/en/changelog.html">Changelog</a></li><li><a href="/en/support.html" aria-current="page">Support</a></li>
+        <li class="nav-cta"><a class="btn btn-primary btn-sm" href="/en/beta.html">Beta · €19</a></li>
+        <li><a class="lang-switch" href="/support.html" hreflang="fr" lang="fr" aria-label="Version française">FR</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+
+<div class="wrap page-head narrow"><span class="eyebrow">Support</span><h1>Help and contact</h1>
+<p class="lead">A question, a bug, beta feedback: we'll get back to you.</p></div>
+<section class="section" style="padding-top:24px"><div class="wrap narrow">
+<div class="card accent c-amber" style="margin-bottom:32px"><h2 style="font-size:1.25rem">Email us</h2>
+<p><a href="mailto:contact@shanana-production.fr">contact@shanana-production.fr</a></p>
+<p class="muted small">Include your phone model, Android version, app version (About) and the interface or node you use. We answer in English or French.</p></div>
+<h2>Frequently asked questions</h2>
+<div class="faq"><details><summary>Is my phone compatible?</summary><p>You need Android 8 or later. For a USB-DMX interface, the phone must support USB OTG (most recent models do). Otherwise, Art-Net / sACN network output works over Wi-Fi.</p></details><details><summary>Is my USB-DMX interface recognised?</summary><p>See the <a href="/en/hardware.html">Hardware</a> page. Enttec USB Pro protocol interfaces do DMX and RDM; FTDI-based Open DMX do DMX only.</p></details><details><summary>I didn't get my licence key</summary><p>Check your spam folder: the email comes from Polar, our reseller. Still nothing? Email us with the address used at checkout.</p></details><details><summary>I'm changing phones</summary><p>A licence activates on 2 devices. If you replace a phone, email us to free the old activation.</p></details><details><summary>Do I need Internet to use the app?</summary><p>Only to activate the licence the first time, download GDTF profiles and check for updates. Everything else works offline, on your lighting network.</p></details><details><summary>Output stops when I turn the screen off</summary><p>It should keep going: an “output active” notification stays visible. If it stops, turn off battery optimisation for Shanana Tools in Android settings (some brands are very aggressive).</p></details><details><summary>The node refuses to enable RDM</summary><p>Many nodes don't accept remote RDM enabling. Tap the node's <strong>Web config</strong> button in Outputs → Art-Net nodes to open its configuration page and enable RDM on the port you need.</p></details><details><summary>Is there an iPhone version?</summary><p>No, Shanana Tools is Android only.</p></details></div>
+<h2 id="rdm-log" style="margin-top:1.6em">Send the RDM log</h2>
+<p>For an RDM discovery or addressing issue, the log shows us the exchanges with the interface or node.</p>
+<ol class="steps">
+<li><h3>Reproduce the problem</h3><p>Run the discovery or action that goes wrong.</p></li>
+<li><h3>Open the log</h3><p>In the <strong>RDM</strong> tool, <strong>⋮</strong> menu → <strong>RDM log (diagnostics)</strong>.</p></li>
+<li><h3>Share it</h3><p>Tap <strong>Share</strong>, pick your email app and send it to contact@shanana-production.fr with a description of the rig (interface or node, fixtures, cable length, splitters…).</p></li>
+</ol>
+<p class="small muted" style="margin-top:16px">The log only contains technical exchanges (device RDM IDs, commands, responses). It is only sent if you choose to share it.</p>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/en/">
+          <img class="brand-icon" src="/assets/img/logo.svg" alt="" width="40" height="40">
+          <span class="wordmark"><b>SHANANA</b><span>PRODUCTION</span></span>
+        </a>
+        <p class="muted small" style="margin-top:14px">DMX / RDM tester for Android. Made by a lighting tech, for lighting techs.</p>
+        <p class="small"><a href="mailto:contact@shanana-production.fr">contact@shanana-production.fr</a></p>
+      </div>
+      <div><h2>Product</h2><ul><li><a href="/en/features.html">Features</a></li><li><a href="/en/hardware.html">Compatible hardware</a></li><li><a href="/en/beta.html">Early access</a></li><li><a href="/en/install.html">Install the APK</a></li><li><a href="/en/changelog.html">Changelog</a></li></ul></div>
+      <div><h2>Information</h2><ul><li><a href="/en/legal-notice.html">Legal notice</a></li><li><a href="/en/license.html">Terms of sale and use</a></li><li><a href="/en/privacy.html">Privacy</a></li><li><a href="/en/support.html">Support</a></li><li><a href="/support.html" hreflang="fr" lang="fr">Version française</a></li></ul></div>
+    </div>
+    <div class="copyright"><span>© La Mobyletta Shanana Production</span><span>All rights reserved.</span></div>
+  </div>
+</footer>
+</body>
+</html>

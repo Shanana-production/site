@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 8 140 190" role="img" aria-label="Logo Shanana">
+  <defs>
+    <linearGradient id="scr" x1="0" y1="24" x2="0" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1B1E26"/><stop offset="1" stop-color="#0D0E11"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-width="7" stroke-linecap="round">
+    <path d="M100,150 C100,166 52,162 46,178" stroke="#F2A93B"/>
+    <path d="M100,150 C100,168 80,166 78,182" stroke="#4BD38A"/>
+    <path d="M100,150 C100,168 120,166 122,182" stroke="#4FC3F7"/>
+    <path d="M100,150 C100,166 148,162 154,178" stroke="#E36AB0"/>
+  </g>
+  <rect x="38" y="174" width="16" height="16" rx="4" fill="#F2A93B" transform="rotate(14 46 182)"/>
+  <rect x="70" y="178" width="16" height="16" rx="4" fill="#4BD38A" transform="rotate(5 78 186)"/>
+  <rect x="114" y="178" width="16" height="16" rx="4" fill="#4FC3F7" transform="rotate(-5 122 186)"/>
+  <rect x="146" y="174" width="16" height="16" rx="4" fill="#E36AB0" transform="rotate(-14 154 182)"/>
+  <path d="M100,134 V152" stroke="#ECE8E1" stroke-width="10" stroke-linecap="round"/>
+  <rect x="58" y="14" width="84" height="126" rx="17" fill="#ECE8E1"/>
+  <rect x="65" y="24" width="70" height="104" rx="9" fill="url(#scr)"/>
+  <rect x="88" y="18" width="24" height="4" rx="2" fill="#0D0E11" fill-opacity=".55"/>
+  <rect x="92" y="132" width="16" height="4" rx="2" fill="#0D0E11" fill-opacity=".45"/>
+  <g fill="#FFFFFF" fill-opacity=".06">
+    <rect x="73" y="40" width="10" height="78" rx="5"/><rect x="89" y="40" width="10" height="78" rx="5"/>
+    <rect x="105" y="40" width="10" height="78" rx="5"/><rect x="121" y="40" width="10" height="78" rx="5"/>
+  </g>
+  <rect x="71" y="72" width="14" height="12" rx="6" fill="#F2A93B" fill-opacity=".25"/>
+  <rect x="73" y="74" width="10" height="44" rx="5" fill="#F2A93B"/>
+  <rect x="87" y="52" width="14" height="12" rx="6" fill="#4BD38A" fill-opacity=".25"/>
+  <rect x="89" y="54" width="10" height="64" rx="5" fill="#4BD38A"/>
+  <rect x="103" y="84" width="14" height="12" rx="6" fill="#4FC3F7" fill-opacity=".25"/>
+  <rect x="105" y="86" width="10" height="32" rx="5" fill="#4FC3F7"/>
+  <rect x="119" y="62" width="14" height="12" rx="6" fill="#E36AB0" fill-opacity=".25"/>
+  <rect x="121" y="64" width="10" height="54" rx="5" fill="#E36AB0"/>
+</svg>

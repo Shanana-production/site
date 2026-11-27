@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shanana Production — Compatible hardware</title>
+<meta name="description" content="Compatible USB-DMX interfaces (Enttec USB Pro, DMXking, Open DMX…) and Art-Net / sACN network output.">
+<meta name="theme-color" content="#0D0E11">
+<link rel="canonical" href="https://shanana-production.fr/en/hardware.html">
+<link rel="alternate" hreflang="fr" href="https://shanana-production.fr/materiel.html">
+<link rel="alternate" hreflang="en" href="https://shanana-production.fr/en/hardware.html">
+<link rel="alternate" hreflang="x-default" href="https://shanana-production.fr/materiel.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shanana Production">
+<meta property="og:title" content="Shanana Production — Compatible hardware">
+<meta property="og:description" content="Compatible USB-DMX interfaces (Enttec USB Pro, DMXking, Open DMX…) and Art-Net / sACN network output.">
+<meta property="og:url" content="https://shanana-production.fr/en/hardware.html">
+<meta property="og:locale" content="en_GB">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<script src="/assets/js/config.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#contenu">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/en/">
+      <img class="brand-icon" src="/assets/img/logo.svg" alt="" width="40" height="40">
+      <span class="wordmark"><b>SHANANA</b><span>PRODUCTION</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="site-nav" id="site-nav" aria-label="Menu">
+      <ul>
+        <li><a href="/en/features.html">Features</a></li><li><a href="/en/hardware.html" aria-current="page">Hardware</a></li><li><a href="/en/install.html">Install</a></li><li><a href="/en/changelog.html">Changelog</a></li><li><a href="/en/support.html">Support</a></li>
+        <li class="nav-cta"><a class="btn btn-primary btn-sm" href="/en/beta.html">Beta · €19</a></li>
+        <li><a class="lang-switch" href="/materiel.html" hreflang="fr" lang="fr" aria-label="Version française">FR</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="contenu">
+
+<div class="wrap page-head"><span class="eyebrow">Hardware</span><h1>Compatible interfaces and networks</h1>
+<p class="lead">An Android phone, then either a USB-DMX interface connected over USB OTG, or your Art-Net / sACN network.</p></div>
+<section class="section" style="padding-top:24px"><div class="wrap">
+<h2>USB-DMX interfaces</h2>
+<p>The app recognises the interface's USB chip (FTDI, Silicon Labs CP210x, WCH CH340, Prolific, CDC), then its protocol.</p>
+<div class="table-wrap"><table>
+<caption class="muted small" style="caption-side:bottom;text-align:left;padding:10px 14px">✓ = supported · ✗ = not supported</caption>
+<thead><tr><th scope="col">Interface</th><th scope="col">DMX</th><th scope="col">RDM</th></tr></thead>
+<tbody>
+<tr><td>Enttec USB Pro protocol with RDM: Enttec DMX USB Pro and Pro Mk2, DMXking ultraDMX RDM Pro, “USB Pro” clones, DIY builds</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+<tr><td>Other Enttec Pro compatibles (DMXking ultraDMX Pro / Micro, Eurolite USB-DMX512 PRO…)</td><td class="yes">✓</td><td class="part">depends on model and firmware (detected by the app)</td></tr>
+<tr><td>FTDI-based Open DMX without a processor (Enttec Open DMX USB, cheap cables)</td><td class="yes">✓</td><td class="no">✗ not possible in hardware</td></tr>
+<tr><td>Proprietary protocols (Goddard DMXter, JESE RDM-TRI, Robe Universal Interface)</td><td class="muted">not yet</td><td class="muted">not yet</td></tr>
+</tbody></table></div>
+<div class="note warn"><p><strong>Enttec DMX USB Pro firmware:</strong> RDM needs the “DMX/RDM” firmware (2.4 or later), not the DMX-only firmware (1.xx). The app shows the firmware when you plug in and warns you if needed; updating is done with ENTTEC EMU on a computer.</p></div>
+<p>A USB interface outputs one universe. You need a phone with USB OTG (USB host) support and an OTG adapter or cable that fits it (usually USB-C).</p>
+
+<h2 style="margin-top:1.6em">Art-Net / sACN network output</h2>
+<p>Over the phone's Wi-Fi or a USB-Ethernet adapter, to your nodes and consoles.</p>
+<div class="grid grid-2" style="margin-bottom:1.5em">
+<div class="card accent c-blue"><h3>Sending</h3><ul>
+<li>Choice of interface (USB Ethernet, Wi-Fi…), with its address, mask and broadcast.</li>
+<li>Up to <strong>16 universes</strong> sent in a row (app U1 → first chosen network universe, U2 → the next…).</li>
+<li>Art-Net (Port-Address 0–32767, shown as Net · Sub · Univ) or sACN E1.31 (universes 1–63999, priority, source name).</li>
+<li>Subnet broadcast, global broadcast, unicast to one or more addresses, or sACN multicast.</li>
+</ul></div>
+<div class="card accent c-green"><h3>Nodes and RDM</h3><ul>
+<li>Art-Net node discovery (ArtPoll) and “Target” a node to send its universe in unicast.</li>
+<li>RDM state of each port (Art-Net 4), switched on or off with one tap.</li>
+<li><strong>Web config</strong> button: opens the node's configuration page, handy when it refuses remote RDM enabling.</li>
+<li>RDM over Art-Net across several universes: devices already known to the node, full discovery on demand.</li>
+</ul></div>
+</div>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Network</th><th scope="col">DMX</th><th scope="col">RDM</th></tr></thead>
+<tbody>
+<tr><td>Art-Net (Wi-Fi or USB-Ethernet adapter)</td><td class="yes">✓</td><td class="yes">✓ through the nodes (Art-Net RDM)</td></tr>
+<tr><td>sACN (E1.31)</td><td class="yes">✓</td><td class="no">✗ sACN does not carry RDM</td></tr>
+</tbody></table></div>
+<div class="note"><p>Compatibility is being checked step by step during the beta. Using an interface or node that isn't listed? <a href="/en/support.html">Let us know</a>: your feedback grows this list.</p></div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/en/">
+          <img class="brand-icon" src="/assets/img/logo.svg" alt="" width="40" height="40">
+          <span class="wordmark"><b>SHANANA</b><span>PRODUCTION</span></span>
+        </a>
+        <p class="muted small" style="margin-top:14px">DMX / RDM tester for Android. Made by a lighting tech, for lighting techs.</p>
+        <p class="small"><a href="mailto:contact@shanana-production.fr">contact@shanana-production.fr</a></p>
+      </div>
+      <div><h2>Product</h2><ul><li><a href="/en/features.html">Features</a></li><li><a href="/en/hardware.html">Compatible hardware</a></li><li><a href="/en/beta.html">Early access</a></li><li><a href="/en/install.html">Install the APK</a></li><li><a href="/en/changelog.html">Changelog</a></li></ul></div>
+      <div><h2>Information</h2><ul><li><a href="/en/legal-notice.html">Legal notice</a></li><li><a href="/en/license.html">Terms of sale and use</a></li><li><a href="/en/privacy.html">Privacy</a></li><li><a href="/en/support.html">Support</a></li><li><a href="/materiel.html" hreflang="fr" lang="fr">Version française</a></li></ul></div>
+    </div>
+    <div class="copyright"><span>© La Mobyletta Shanana Production</span><span>All rights reserved.</span></div>
+  </div>
+</footer>
+</body>
+</html>
