@@ -28,6 +28,17 @@
     });
     if (ok && msg) msg.hidden = true;
   }
+  // Pas encore de lien de paiement : la vente n'est pas ouverte
+  if (!cfg.checkoutUrl) {
+    var en = document.documentElement.lang === 'en';
+    buttons.forEach(function (b) {
+      b.textContent = en ? 'Coming soon' : 'Bientôt disponible';
+      b.removeAttribute('href');
+      b.setAttribute('aria-disabled', 'true');
+      b.classList.add('is-disabled');
+    });
+    buttons = [];
+  }
   buttons.forEach(function (b) {
     if (cfg.checkoutUrl) b.href = cfg.checkoutUrl;
     b.addEventListener('click', function (e) {

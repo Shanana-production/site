@@ -9,8 +9,7 @@ Site statique (HTML/CSS + un peu de JS), sans build. Publié par GitHub Pages su
 - Tester en local : `python3 -m http.server 8765` puis http://localhost:8765/
 
 ## Champs à remplacer avant mise en ligne
-- `assets/js/config.js` : lien Polar `https://buy.polar.sh/REMPLACER-LIEN-CHECKOUT`
-- `mentions-legales.html` / `en/legal-notice.html` : `[NOM PRÉNOM]`, `[ADRESSE]`, `[SIRET]`, `[TÉLÉPHONE]`
-- `licence.html` / `en/license.html` : `[NOM PRÉNOM]`, `[DATE]`, `[MÉDIATEUR DE LA CONSOMMATION]`
-- `confidentialite.html` / `en/privacy.html` : `[NOM PRÉNOM]`, `[ADRESSE]`
+- `assets/js/config.js` : `checkoutUrl` = lien de paiement Polar (vide = « Bientôt disponible »)
+- Mentions légales : adresse « communiquée sur demande » tant qu'il n'y a pas de domiciliation ;
+  médiateur de la consommation à désigner (`licence.html`, `en/license.html`)
 - Textes juridiques à faire relire par un juriste.
