@@ -4,5 +4,5 @@
  * Vide = boutons d'achat affichés « Bientôt disponible » (vente pas encore ouverte).
  */
 window.SHANANA_CONFIG = {
-  checkoutUrl: ""
+  checkoutUrl: "https://buy.polar.sh/polar_cl_EyYXSBHyGQWYwCF6L1e73Yj88GrLh9iUE1l4W20VnBv"
 };
