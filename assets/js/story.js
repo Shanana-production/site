@@ -60,6 +60,7 @@
       if (v && k !== name) v.pause();
     });
     Object.keys(caps).forEach(function (k) { caps[k].classList.remove('is-on'); });
+    document.querySelectorAll('.callout').forEach(function (c) { c.classList.toggle('is-on', c.dataset.s === name); });
     document.querySelectorAll('.step').forEach(function (st) { st.classList.toggle('is-active', st.dataset.screen === name); });
 
     var shot = shots[name];
