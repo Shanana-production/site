@@ -36,3 +36,13 @@ Notes
   - Les vidéos commencent par environ 1 s d'écran immobile, avant l'action : démarrer la lecture
     un peu après (currentTime ≈ 1) ou la laisser telle quelle.
   - La barre d'état (heure 8:30) est discrète : on peut la masquer en recadrant les 60 premiers pixels.
+
+AJOUTS DU 28/11/2026
+  import-mvr.mp4      Import d'un MVR : aperçu (14 projecteurs, 2 types, profil retenu) → « Patcher 14
+                      projecteurs » → liste des projecteurs. ~10 s. Poster : import-mvr.png
+
+VERSION ANGLAISE : assets/app/en/ (mêmes noms de fichiers, appli en anglais)
+  Patch anglais « Front spot 1–8 » / « Back 1–6 », appareils RDM « Spot SL », « Spot SR », « Front PAR 1 »,
+  fabricant « Generic », profil GDTF entièrement en anglais. Présents : accueil, console (.png/.mp4),
+  controle (.png/.mp4), demarrage, import-mvr (.png/.mp4), moniteur (.png/.mp4), projecteurs, rdm,
+  rdm-appareil, rdm-decouverte.mp4, sequence-test (.png/.mp4), sorties-usb.
