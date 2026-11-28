@@ -46,3 +46,9 @@ VERSION ANGLAISE : assets/app/en/ (mêmes noms de fichiers, appli en anglais)
   fabricant « Generic », profil GDTF entièrement en anglais. Présents : accueil, console (.png/.mp4),
   controle (.png/.mp4), demarrage, import-mvr (.png/.mp4), moniteur (.png/.mp4), projecteurs, rdm,
   rdm-appareil, rdm-decouverte.mp4, sequence-test (.png/.mp4), sorties-usb.
+
+SORTIES EN PLEIN ÉCRAN (remplacent l'ancien sorties.png)
+  sorties.png         FR, 1080 × 2400 : écran Sorties, état « Interface USB-DMX » connectée (protocole Enttec
+                      USB Pro, firmware DMX/RDM 4.15, 1 univers DMX · RDM), ligne du boîtier USB « Connectée »,
+                      puis le début de la partie réseau Art-Net / sACN. Utilisé par l'onglet « Sorties » du site.
+  en/sorties.png      Même écran en anglais (Outputs). Utilisé par l'onglet « Outputs » des pages /en/.
