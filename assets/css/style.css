@@ -417,3 +417,85 @@ html:not(.js) .caps { display: none; }
 .slice { overflow: hidden; }
 .slice img { display: block; width: 100%; height: auto; }
 .shot-media .slice img { position: static; inset: auto; height: auto; object-fit: fill; }
+
+/* =========================================================
+   Mise en page resserrée : moins de vide, titres plus mesurés, contenu plus étroit
+   ========================================================= */
+:root { --max: 1100px; }
+h1 { font-size: clamp(2.2rem, 5.6vw, 4.4rem); }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.5rem); }
+.lead { font-size: clamp(1.05rem, 1.4vw, 1.2rem); }
+
+/* Accueil de la marque */
+.b-hero { padding: 40px 0 28px; }
+@media (min-width: 960px) { .b-hero { padding: 64px 0 40px; } }
+.b-1 { font-size: clamp(2.4rem, 8.6vw, 7rem); }
+.b-2 { font-size: clamp(.85rem, 2.7vw, 2.2rem); }
+.b-hero .hero-sub { font-size: clamp(1.1rem, 1.8vw, 1.4rem); max-width: 30em; margin-bottom: 0; }
+.b-products { padding: 16px 0 48px; }
+.b-head { margin-bottom: 20px; }
+.b-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); }
+.p-tools { padding: 24px 22px 0; gap: 24px; }
+@media (min-width: 900px) {
+  .p-tools { grid-template-columns: 1fr 260px; padding: 40px 44px 0; gap: 40px; min-height: 0; }
+  .p-tools .p-txt { padding-bottom: 40px; }
+  .p-dev { width: 250px; margin-bottom: -150px; }
+}
+.p-dev { width: min(60vw, 240px); margin-bottom: -130px; }
+.p-name { font-size: clamp(1.9rem, 4vw, 3rem); }
+.p-desc { font-size: 1.02rem; margin-bottom: 1.2em; }
+.soon-row { gap: 14px; margin-top: 14px; }
+.p-soon { min-height: 96px; padding: 20px 22px; }
+.band { padding: 56px 0; }
+.band-h { font-size: clamp(1.6rem, 3.4vw, 2.6rem); margin-bottom: .4em; }
+.duo { display: grid; gap: 32px; }
+.duo p { color: var(--soft); max-width: 34em; }
+@media (min-width: 860px) { .duo { grid-template-columns: 1fr 1fr; gap: 56px; } }
+.contact-line { font-size: clamp(1.2rem, 2.6vw, 1.6rem); }
+
+/* Page produit */
+.hero { padding: 32px 0 8px; }
+.hero h1 { font-size: clamp(2.8rem, 9vw, 5.6rem); }
+.hero-sub { font-size: clamp(1.15rem, 1.9vw, 1.5rem); margin-bottom: 1.1em; }
+.hero-grid { gap: 32px; }
+@media (min-width: 960px) {
+  .in-product .hero { min-height: 0; display: block; padding: 48px 0 24px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr) auto; gap: 48px; }
+  .in-product .hero-dev { width: clamp(230px, calc((100svh - 240px) * 9 / 20), 300px); }
+  .hero h1 { font-size: clamp(3.2rem, 6.4vw, 5.6rem); }
+}
+.hero-dev { width: min(62vw, 270px); }
+
+/* Récit : sections plus courtes, texte collé au téléphone */
+.story { max-width: 1000px; }
+.step { min-height: 64vh; padding-bottom: 4vh; }
+.step:first-child { min-height: 52vh; }
+.step h2 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); }
+.step-f { margin-top: 1em; }
+@media (min-width: 960px) {
+  .story { display: grid; grid-template-columns: minmax(0, 480px) 270px; justify-content: center; gap: 72px; }
+  .step, .step:first-child { min-height: 68vh; }
+  .story-steps { padding: 6vh 0 10vh; }
+}
+@media (max-width: 959px) {
+  .story-dev, .in-product .story-dev { width: min(36vw, 150px); }
+}
+.band-beta .big-price { font-size: clamp(3rem, 9vw, 6rem); }
+
+/* Pages secondaires */
+.page-head { padding-top: 40px; padding-bottom: 20px; }
+@media (min-width: 900px) { .page-head { padding-top: 64px; padding-bottom: 32px; } }
+.page-head h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); }
+.content { padding-bottom: 64px; }
+.content h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); margin-top: 1.4em; }
+.tool { padding: 28px 0; }
+.tool h2 { font-size: clamp(1.5rem, 2.8vw, 2rem); }
+.block { padding: 48px 0; }
+.site-footer { padding: 44px 0 32px; }
+.copyright { margin-top: 32px; }
+.shot-media img.m-top { bottom: auto; height: auto; object-fit: fill; }
+@media (max-width: 959px) {
+  .step { min-height: 56vh; padding-bottom: 2vh; }
+  .step:first-child { min-height: 40vh; }
+  .story-dev::before { bottom: -16px; }
+}
