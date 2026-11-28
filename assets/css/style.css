@@ -612,3 +612,13 @@ html:not(.js) .sc-panel + .sc-panel { margin-top: 24px; }
 /* Logo d'app Shanana Monitor : même cadre que la vignette Shanana Tools */
 .s-icon.s-logo { background: transparent; border: 0; }
 .s-icon.s-logo img { width: 100%; height: auto; display: block; }
+
+/* =========================================================
+   Écran du téléphone au ratio exact des médias (1080 × 2400) : rien n'est coupé
+   ========================================================= */
+.device { aspect-ratio: auto; height: auto; }
+.dv-screen { height: auto; aspect-ratio: 1080 / 2400; border-radius: 4.5% / 2%; }
+.dv-screen::after { display: none; }
+.shot-media, .dv-story .shot.is-on.zoom .shot-media, .dv-sc .shot-media { transform: none !important; transition: none; }
+.shot-media img, .shot-media video { object-fit: contain; object-position: center top; }
+.device { border-radius: 9% / 4.2%; }
