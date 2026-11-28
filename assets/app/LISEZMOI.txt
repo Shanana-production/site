@@ -20,6 +20,10 @@ CAPTURES (PNG 1080 × 2400)
                       ⚠ le bas montre un bouton « Démo : simulateur (debug) » et un message propre à
                       l'émulateur : préférer sorties-etat.png.
   sorties-etat.png    Recadrage 1080 × 1150 du haut de sorties.png (bloc « État » : Art-Net connecté)
+  sorties-usb.png     Haut de l'écran Sorties, 1080 × 985 : bloc « État » d'un boîtier USB-DMX connecté
+                      (Interface USB-DMX, protocole Enttec USB Pro, firmware DMX/RDM 4.15, 1 univers DMX · RDM),
+                      aucune adresse réseau. Utilisée par le site pour la section « Sorties USB et réseau ».
+                      sorties.png et sorties-etat.png (adresses IP) ne sont plus utilisées par le site.
 
 VIDÉOS (MP4 H.264, 1080 × 2400, sans son, 10 à 13 s ; l'image fixe correspondante sert de poster)
   rdm-decouverte.mp4  Appui sur « Découvrir » → les 4 appareils arrivent, conflit en rouge    poster : rdm.png
