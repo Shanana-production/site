@@ -13,3 +13,5 @@ Site statique (HTML/CSS + un peu de JS), sans build. Publié par GitHub Pages su
 - Mentions légales : adresse « communiquée sur demande » tant qu'il n'y a pas de domiciliation ;
   médiateur de la consommation à désigner (`licence.html`, `en/license.html`)
 - Textes juridiques à faire relire par un juriste.
+- Polices auto-hébergées dans `assets/fonts/` (Archivo, Martian Mono, licence SIL OFL 1.1, fichiers `OFL-*.txt`).
+- Après une modif de `style.css` ou `site.js`, augmenter le `?v=` des liens dans les pages (cache navigateur).
