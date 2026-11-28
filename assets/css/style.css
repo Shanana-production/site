@@ -410,3 +410,10 @@ html:not(.js) .caps { display: none; }
 @media (min-width: 960px) and (max-height: 760px) {
   .in-product .story-dev { width: 230px; top: max(116px, calc(50vh - 230px)); }
 }
+
+/* Médias réels : cache de libellé de debug, écran recomposé en tranches */
+.m-mask { position: absolute; z-index: 2; border-radius: 2px; }
+.slices { position: absolute; inset: 0; background: #0D0E11; }
+.slice { overflow: hidden; }
+.slice img { display: block; width: 100%; height: auto; }
+.shot-media .slice img { position: static; inset: auto; height: auto; object-fit: fill; }

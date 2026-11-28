@@ -3,7 +3,8 @@
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var saveData = navigator.connection && navigator.connection.saveData;
-  var allowVideo = !reduce && !saveData;
+  var small = window.matchMedia('(max-width: 759px)').matches;
+  var allowVideo = !reduce && !saveData && !small; // mobile : images fixes seulement
 
   function loadVideo(shot) {
     var v = shot.querySelector('video');
@@ -12,6 +13,8 @@
       v.querySelectorAll('source[data-src]').forEach(function (s) { s.src = s.dataset.src; });
       v.dataset.loaded = '1';
       v.addEventListener('playing', function () { v.classList.add('ready'); });
+      // Les vidéos commencent par ~1 s d'écran immobile : on démarre juste après
+      v.addEventListener('loadedmetadata', function () { if (v.currentTime < 0.9) v.currentTime = 1; }, { once: true });
       v.load();
     }
     return v;

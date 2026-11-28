@@ -1,0 +1,34 @@
+VRAIES IMAGES DE L'APPLI SHANANA TOOLS (1.0.0-beta.1, en français)
+Capturées le 28/11/2026 sur un émulateur Android (1080 × 2400, écran de 6,3"), avec un patch de
+14 projecteurs (8 « Lyre face » univers 1, 6 « Contre » univers 2) et 4 appareils RDM simulés.
+Modèles génériques (« Spot 380 », « PAR LED RGBW », fabricant « Générique ») : aucune vraie marque.
+
+CAPTURES (PNG 1080 × 2400)
+  demarrage.png       Écran de lancement : continuer le projet (14 projecteurs), importer un MVR, projet vide
+  accueil.png         Accueil à tuiles, pastille USB verte : 14 projecteurs, 168 canaux, 4 appareils RDM
+  import-mvr.png      Import d'un patch MVR (Capture) : 14 projecteurs, 2 types, profil et mode retenus
+  projecteurs.png     Liste des projecteurs, groupe « Spot 380 » déplié (univers, adresses, modes)
+  controle.png        Contrôle d'un projecteur (Pan, Tilt, roue couleurs, gobos…) avec les fluo-faders
+  console.png         Console DMX : grille de l'univers remplie + faders, chenillard en cours
+  rdm.png             RDM : 4 appareils découverts, 2 en conflit d'adresse (en rouge)
+  rdm-appareil.png    Fiche RDM « Spot cour » : adresse, mode, profil GDTF reconnu tout seul, réglages
+  sequence-test.png   Séquence test en cours : projecteur 2.001 « Contre 1 » allumé, 9/14
+  moniteur.png        Moniteur DMX : entrée DMX du boîtier, 32 Hz, grille des 512 valeurs
+                      ⚠ un petit mot « Démo » apparaît à droite du bouton Arrêter (vers y = 545 px) : à masquer
+                      ou à recadrer si possible.
+  sorties.png         Sorties : Art-Net connecté (broadcast via Ethernet)
+                      ⚠ le bas montre un bouton « Démo : simulateur (debug) » et un message propre à
+                      l'émulateur : préférer sorties-etat.png.
+  sorties-etat.png    Recadrage 1080 × 1150 du haut de sorties.png (bloc « État » : Art-Net connecté)
+
+VIDÉOS (MP4 H.264, 1080 × 2400, sans son, 10 à 13 s ; l'image fixe correspondante sert de poster)
+  rdm-decouverte.mp4  Appui sur « Découvrir » → les 4 appareils arrivent, conflit en rouge    poster : rdm.png
+  controle.mp4        Plein feu, puis Pan, Tilt, roue couleurs et gobos montent au doigt      poster : controle.png
+  console.mp4         Une plage de canaux s'allume dans la grille, puis un chenillard tourne poster : console.png
+  sequence-test.mp4   Lancement de la séquence : le chaser passe d'un projecteur à l'autre    poster : sequence-test.png
+  moniteur.mp4        « Écouter » → le DMX entrant défile dans la grille (32 Hz)              poster : moniteur.png
+
+Notes
+  - Les vidéos commencent par environ 1 s d'écran immobile, avant l'action : démarrer la lecture
+    un peu après (currentTime ≈ 1) ou la laisser telle quelle.
+  - La barre d'état (heure 8:30) est discrète : on peut la masquer en recadrant les 60 premiers pixels.
