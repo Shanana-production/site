@@ -519,3 +519,85 @@ h2 { font-size: clamp(1.6rem, 3.2vw, 2.5rem); }
   .callout.is-on .callout-link, .callout.is-on .callout-ring { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .callout-card { transform: none !important; } }
+
+/* =========================================================
+   Accueil : Shanana Suite (une carte par logiciel)
+   ========================================================= */
+.b-suite { padding: 16px 0 48px; }
+.suite-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); }
+.s-card { display: grid; grid-template-columns: 96px 1fr; gap: 20px; align-items: start; background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 20px; position: relative; overflow: hidden; }
+.s-tools::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, var(--amber) 0 25%, var(--green) 25% 50%, var(--cyan) 50% 75%, var(--magenta) 75%); }
+.s-thumb { display: block; aspect-ratio: 9 / 14; border-radius: 14px; overflow: hidden; border: 4px solid #1E2026; background: var(--bg); box-shadow: 0 14px 30px -14px rgba(0,0,0,.9); }
+.s-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.s-name { display: flex; align-items: center; gap: 12px; font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 800; letter-spacing: -.04em; margin: 0 0 .35em; }
+.s-name a { text-decoration: none; }
+.s-name .strands { height: .7em; gap: 3px; }
+.s-name .strands i { width: 5px; border-radius: 3px; }
+.s-card .p-badge { margin-bottom: 10px; }
+.s-desc { color: var(--soft); font-size: .98rem; margin-bottom: 1em; }
+.btn-sm { min-height: 42px; padding: 0 18px; font-size: .92rem; }
+@media (max-width: 480px) { .s-card { grid-template-columns: 72px 1fr; gap: 16px; padding: 18px; } }
+
+/* =========================================================
+   /tools/ : vitrine à onglets (un seul téléphone)
+   ========================================================= */
+.showcase { padding: 40px 0 48px; border-top: 1px solid var(--line); }
+.sc-grid { display: grid; gap: 20px; }
+.sc-h { font-size: clamp(1.6rem, 3vw, 2.3rem); margin: 0 0 16px; }
+.sc-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(var(--gutter) * -1); padding: 2px var(--gutter) 6px; scroll-snap-type: x proximity; }
+.sc-tabs::-webkit-scrollbar { display: none; }
+.sc-tab { flex: none; scroll-snap-align: start; font: inherit; font-size: .95rem; font-weight: 600; color: var(--soft); background: transparent; border: 1px solid var(--line-2); border-radius: 999px; padding: 9px 16px; cursor: pointer; position: relative; transition: color .2s, background .2s, border-color .2s; }
+.sc-tab:hover { color: var(--text); border-color: var(--text); }
+.sc-tab[aria-selected="true"] { color: #17120A; background: var(--amber); border-color: var(--amber); }
+.sc-panel h3 { font-size: 1.35rem; margin: 0 0 .4em; }
+.sc-panel p { color: var(--soft); margin-bottom: .8em; max-width: 34em; }
+.sc-panel .step-f { margin-top: .6em; }
+html.js .sc-panel:not(.is-on) { display: none; }
+html:not(.js) .sc-panel + .sc-panel { margin-top: 24px; }
+.sc-panel.is-on { animation: rise-in .45s var(--ease) both; }
+.sc-dev { justify-self: center; width: min(58vw, 230px); position: relative; }
+.dv-sc .shot-media { transform: none !important; }
+@media (max-width: 959px) {
+  .sc-side { display: contents; }
+  .sc-h { order: 1; } .sc-tabs { order: 2; } .sc-dev { order: 3; } .sc-panels { order: 4; }
+  .callout { display: none !important; }
+}
+@media (min-width: 960px) {
+  .showcase { padding: 56px 0; }
+  .sc-grid { grid-template-columns: minmax(0, 1fr) 270px; gap: 64px; align-items: center; max-width: 980px; }
+  .sc-tabs { flex-direction: column; align-items: stretch; margin: 0 0 22px; padding: 0; overflow: visible; gap: 2px; border-left: 1px solid var(--line-2); }
+  .sc-tab { text-align: left; border: 0; border-radius: 0 10px 10px 0; padding: 8px 16px; margin-left: -1px; border-left: 2px solid transparent; }
+  .sc-tab[aria-selected="true"] { background: rgba(242,169,59,.1); color: var(--text); border-left-color: var(--amber); }
+  .sc-side { display: grid; grid-template-columns: 190px 1fr; gap: 8px 36px; align-items: start; }
+  .sc-h { grid-column: 1 / -1; }
+  .sc-tabs { grid-column: 1; }
+  .sc-panels { grid-column: 2; min-height: 250px; }
+  .sc-dev { width: clamp(230px, calc((100svh - 230px) * 9 / 20), 270px); }
+  .callout-m { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sc-panel.is-on { animation: none; } }
+
+/* =========================================================
+   « Brancher Shanana Tools » : trois façons de sortir
+   ========================================================= */
+.connect { padding: 48px 0 56px; border-top: 1px solid var(--line); }
+.cn-grid { display: grid; gap: 14px; }
+@media (min-width: 860px) { .cn-grid { grid-template-columns: repeat(3, 1fr); } }
+.cn-card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 20px 20px 22px; }
+.cn-card h3 { font-size: 1.2rem; margin: 14px 0 .4em; }
+.cn-card p { color: var(--soft); font-size: .96rem; margin-bottom: .8em; }
+.cn-more { margin: 20px 0 0; }
+.diag { width: 100%; height: auto; display: block; background: var(--bg); border-radius: 12px; border: 1px solid var(--line); padding: 6px; }
+.diag .d-stroke { fill: none; stroke: #8E8A83; stroke-width: 1.6; }
+.diag .d-fill { fill: #24272F; }
+.diag .d-cable { fill: none; stroke: var(--amber); stroke-width: 2.2; stroke-linecap: round; }
+.diag .d-dmx { stroke: var(--green); }
+.diag .d-net { stroke: var(--cyan); }
+.diag .d-wave { fill: none; stroke: var(--cyan); stroke-width: 2; stroke-linecap: round; }
+.diag .d-txt { fill: #BDB8B0; font: 600 9px var(--sans); text-anchor: middle; }
+.diag .d-sm { font-size: 7px; }
+@media (max-width: 959px) {
+  .sc-grid { gap: 14px; }
+  .sc-dev { width: min(52vw, 200px); }
+  .s-card .btn-sm { white-space: nowrap; }
+}
