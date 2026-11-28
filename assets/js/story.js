@@ -1,96 +1,92 @@
-/* Accueil : récit au défilement et écrans d'appli vivants. Sans dépendance. */
+/* Page produit : le téléphone suit le défilement et montre la vraie image de chaque outil.
+ * Vidéos chargées à la demande, jamais si l'utilisateur a demandé moins d'animations. Sans dépendance. */
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var root = document.documentElement;
+  var saveData = navigator.connection && navigator.connection.saveData;
+  var allowVideo = !reduce && !saveData;
 
+  function loadVideo(shot) {
+    var v = shot.querySelector('video');
+    if (!v || !allowVideo) return null;
+    if (!v.dataset.loaded) {
+      v.querySelectorAll('source[data-src]').forEach(function (s) { s.src = s.dataset.src; });
+      v.dataset.loaded = '1';
+      v.addEventListener('playing', function () { v.classList.add('ready'); });
+      v.load();
+    }
+    return v;
+  }
 
+  // Image manquante dans assets/app : repli sur la capture provisoire
+  document.querySelectorAll('img[data-fallback]').forEach(function (img) {
+    function swap() { if (img.getAttribute('src') !== img.dataset.fallback) img.src = img.dataset.fallback; }
+    if (img.complete && img.naturalWidth === 0) swap(); else img.addEventListener('error', swap);
+  });
 
+  // Téléphones fixes (héros, carte produit) : vidéo lancée quand ils sont visibles
+  document.querySelectorAll('.device:not(.dv-story) .shot.is-on').forEach(function (shot) {
+    if (!shot.querySelector('video') || !allowVideo || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = loadVideo(shot);
+        if (!v) return;
+        if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+      });
+    }).observe(shot);
+  });
 
   var dev = document.querySelector('.dv-story');
   if (!dev) return;
-  var screens = {};
-  dev.querySelectorAll('.scr').forEach(function (s) { screens[s.dataset.s] = s; });
-  var current = null;
-  var timers = [];
-  function clearTimers() { timers.forEach(function (t) { clearInterval(t); cancelAnimationFrame(t); }); timers = []; }
+  var shots = {}, caps = {};
+  dev.querySelectorAll('.shot').forEach(function (s) { shots[s.dataset.s] = s; });
+  document.querySelectorAll('.caps .cap').forEach(function (c) { caps[c.dataset.s] = c; });
+  var current = null, zoomTimer = null;
 
   function show(name) {
-    if (name === current || !screens[name]) return;
+    if (name === current || !shots[name]) return;
+    var prev = current ? shots[current] : null;
     current = name;
-    clearTimers();
-    Object.keys(screens).forEach(function (k) {
-      var s = screens[k];
-      if (k === name) {
-        s.classList.remove('is-on'); void s.offsetWidth; // relance les animations CSS
-        s.classList.add('is-on');
-      } else s.classList.remove('is-on');
+    clearTimeout(zoomTimer);
+    Object.keys(shots).forEach(function (k) {
+      var s = shots[k];
+      s.classList.remove('zoom');
+      if (k === name) { s.classList.remove('is-out'); s.classList.add('is-on'); }
+      else if (s === prev) { s.classList.remove('is-on'); s.classList.add('is-out'); }
+      else s.classList.remove('is-on', 'is-out');
+      var v = s.querySelector('video');
+      if (v && k !== name) v.pause();
     });
+    Object.keys(caps).forEach(function (k) { caps[k].classList.remove('is-on'); });
     document.querySelectorAll('.step').forEach(function (st) { st.classList.toggle('is-active', st.dataset.screen === name); });
-    if (!reduce && live[name]) live[name](screens[name]);
+
+    var shot = shots[name];
+    var v = loadVideo(shot);
+    if (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    else if (!reduce) {
+      // Image fixe : on s'approche du détail, puis la légende apparaît
+      zoomTimer = setTimeout(function () {
+        shot.classList.add('zoom');
+        if (caps[name]) caps[name].classList.add('is-on');
+      }, 700);
+      return;
+    }
+    if (caps[name]) caps[name].classList.add('is-on');
   }
 
-  // Compteurs qui défilent jusqu'à leur valeur
-  function countUp(el, to, ms) {
-    var t0 = performance.now();
-    function f(t) {
-      var k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3);
-      el.textContent = Math.round(to * e);
-      if (k < 1) timers.push(requestAnimationFrame(f));
-    }
-    timers.push(requestAnimationFrame(f));
-  }
-
-  var live = {
-    fixtures: function (s) {
-      s.querySelectorAll('[data-count]').forEach(function (el, i) {
-        el.textContent = '0';
-        setTimeout(function () { countUp(el, +el.dataset.count, 900); }, 250 + i * 120);
-      });
-    },
-    console: function (s) {
-      var fds = s.querySelectorAll('.fd');
-      var t0 = performance.now(), last = 0;
-      function f(t) {
-        if (t - last > 50) {
-          last = t;
-          var x = (t - t0) / 1000;
-          fds.forEach(function (fd, i) {
-            var ramp = Math.min(1, x / (0.6 + i * 0.12));
-            var v = Math.round(255 * ramp * (0.55 + 0.42 * Math.sin(x * 1.3 + i * 0.7)));
-            v = Math.max(0, Math.min(255, v));
-            fd.style.setProperty('--v', (v / 255).toFixed(3));
-            fd.querySelector('.fd-v').textContent = ('00' + v).slice(-3);
-          });
-        }
-        timers.push(requestAnimationFrame(f));
-      }
-      timers.push(requestAnimationFrame(f));
-    },
-    seq: function (s) {
-      var data = s.dataset.seq.split('|').map(function (x) { return x.split(','); });
-      var of = s.dataset.of, i = 2;
-      var n = s.querySelector('.seq-n'), a = s.querySelector('.seq-a'), o = s.querySelector('.seq-of');
-      var segs = s.querySelectorAll('.segs i'), card = s.querySelector('.seq-card');
-      timers.push(setInterval(function () {
-        i = (i + 1) % data.length;
-        card.classList.remove('tick'); void card.offsetWidth; card.classList.add('tick');
-        n.textContent = data[i][0]; a.textContent = data[i][1];
-        o.textContent = of.replace('{i}', i + 1);
-        segs.forEach(function (sg, k) { sg.classList.toggle('on', k === i); });
-      }, 1500));
-    }
-  };
-
-  if (!('IntersectionObserver' in window)) { show('fixtures'); return; }
+  if (!('IntersectionObserver' in window)) { show(Object.keys(shots)[0]); return; }
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.isIntersecting) show(e.target.dataset.screen); });
   }, { rootMargin: '-45% 0px -45% 0px' });
   document.querySelectorAll('.step').forEach(function (st) { io.observe(st); });
-  show('fixtures');
+  current = Object.keys(shots)[0]; // déjà affiché dans le HTML
+  var first = current; current = null; show(first);
 
-  // Pause des animations quand le téléphone est hors de l'écran (batterie)
-  var vis = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { e.target.classList.toggle('paused', !e.isIntersecting); });
-  });
-  document.querySelectorAll('.device').forEach(function (d) { vis.observe(d); });
+  // Vidéos en pause quand le téléphone sort de l'écran
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = current && shots[current].querySelector('video');
+      if (!v || !v.dataset.loaded) return;
+      if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+    });
+  }).observe(dev);
 })();
