@@ -1,1 +1,11 @@
-{"channel":"beta","versionCode":100,"versionName":"1.0.0-beta.1","url":"https://shanana-production.fr/app/ShananaTools-1.0.0-beta.1.apk","sha256":"","notes":{"fr":"Première bêta publique.","en":"First public beta."}}
+{
+  "channel": "beta",
+  "versionCode": 100,
+  "versionName": "1.0.0-beta.1",
+  "url": "https://shanana-production.fr/app/ShananaTools-1.0.0-beta.1.apk",
+  "sha256": "764a787660d91a87a41aa3be950ff63a1826f78d242743101cd6a23f8bc37e55",
+  "notes": {
+    "fr": "Première bêta publique.",
+    "en": "First public beta."
+  }
+}
