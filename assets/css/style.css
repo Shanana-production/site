@@ -601,3 +601,11 @@ html:not(.js) .sc-panel + .sc-panel { margin-top: 24px; }
   .sc-dev { width: min(52vw, 200px); }
   .s-card .btn-sm { white-space: nowrap; }
 }
+
+/* Carte Shanana Monitor (en préparation) : accent cyan, icône réseau */
+.s-monitor::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--cyan); opacity: .8; }
+.s-icon { aspect-ratio: 9 / 14; border-radius: 14px; border: 1px solid var(--line-2); background: linear-gradient(160deg, rgba(79,195,247,.12), rgba(79,195,247,.02)); display: grid; place-items: center; color: var(--cyan); }
+.s-icon svg { width: 58%; height: auto; }
+.s-os { font-size: .45em; font-weight: 600; letter-spacing: .02em; color: var(--muted); border: 1px solid var(--line-2); border-radius: 999px; padding: 3px 9px; align-self: center; }
+.s-monitor .s-desc { margin-bottom: 0; }
+.suite-grid { align-items: stretch; }
