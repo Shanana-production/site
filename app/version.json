@@ -1,11 +1,11 @@
 {
   "channel": "beta",
-  "versionCode": 100,
-  "versionName": "1.0.0-beta.1",
-  "url": "https://shanana-production.fr/app/ShananaTools-1.0.0-beta.1.apk",
-  "sha256": "764a787660d91a87a41aa3be950ff63a1826f78d242743101cd6a23f8bc37e55",
+  "versionCode": 101,
+  "versionName": "1.0.0-beta.2",
+  "url": "https://shanana-production.fr/app/ShananaTools-1.0.0-beta.2.apk",
+  "sha256": "ae13ffe8852932079832c0ad54bc01c9c7ad856f96db96deb09fded6d536ae93",
   "notes": {
-    "fr": "Première bêta publique.",
-    "en": "First public beta."
+    "fr": "Ordre des projecteurs par n° ou par patch (Projecteurs, Contrôle, Séquence de test), aller directement à un n°, choix des projecteurs à tester. Import MVR : la liste défile jusqu'au bout.",
+    "en": "Fixture order by ID or by patch (Fixtures, Control, Test sequence), jump to a fixture ID, pick the fixtures to test. MVR import: the list now scrolls to the end."
   }
 }
