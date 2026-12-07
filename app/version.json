@@ -1,11 +1,11 @@
 {
   "channel": "beta",
-  "versionCode": 102,
-  "versionName": "1.0.0-beta.3",
-  "url": "https://shanana-production.fr/app/ShananaTools-1.0.0-beta.3.apk",
-  "sha256": "90a03091234c60d27c9e73fafe47573fd35cd26a195dea13ab4a3e3cb4421589",
+  "versionCode": 103,
+  "versionName": "1.0.0-beta.4",
+  "url": "https://shanana-production.fr/app/ShananaTools-1.0.0-beta.4.apk",
+  "sha256": "7903fd679a6797daaa65688cf8836aef0fbb8c18b2543087f955ab250574633b",
   "notes": {
-    "fr": "Mises à jour vérifiées à chaque ouverture de l'appli, bouton Vérifier dans À propos.",
-    "en": "Updates checked every time the app opens, Check button in About."
+    "fr": "Nodes Art-Net : ports numérotés comme sur le node, décalage d'univers visible et univers reçu par chaque port.",
+    "en": "Art-Net nodes: ports numbered as on the node, universe offset shown and universe received by each port."
   }
 }
