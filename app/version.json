@@ -1,11 +1,11 @@
 {
   "channel": "beta",
-  "versionCode": 103,
-  "versionName": "1.0.0-beta.4",
-  "url": "https://shanana-production.fr/app/ShananaTools-1.0.0-beta.4.apk",
-  "sha256": "7903fd679a6797daaa65688cf8836aef0fbb8c18b2543087f955ab250574633b",
+  "versionCode": 104,
+  "versionName": "1.0.0-beta.5",
+  "url": "https://shanana-production.fr/app/ShananaTools-1.0.0-beta.5.apk",
+  "sha256": "27f3e9ce4f1237d9c9c5ae5d190365cde27de33f2d219df6452dfb3dab364c66",
   "notes": {
-    "fr": "Nodes Art-Net : ports numérotés comme sur le node, décalage d'univers visible et univers reçu par chaque port.",
-    "en": "Art-Net nodes: ports numbered as on the node, universe offset shown and universe received by each port."
+    "fr": "Découverte RDM en Art-Net : l'appli demande sur quel univers chercher, au lieu de scanner tous les univers ouverts. Numéro Art-Net réel affiché.",
+    "en": "Art-Net RDM discovery: the app asks which universe to search instead of scanning every open universe. Real Art-Net number shown."
   }
 }
