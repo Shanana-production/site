@@ -1,11 +1,11 @@
 {
   "channel": "beta",
-  "versionCode": 105,
-  "versionName": "1.0.0-beta.6",
-  "url": "https://shanana-production.fr/app/ShananaTools-1.0.0-beta.6.apk",
-  "sha256": "3952d7395e16e4a4c93ff222ef39c483bfee150dd1bf46c6269719e4914b6c60",
+  "versionCode": 106,
+  "versionName": "1.0.0-beta.7",
+  "url": "https://shanana-production.fr/app/ShananaTools-1.0.0-beta.7.apk",
+  "sha256": "1afb94f45787d19211ea9c9345d719e552ee35f9c3cafe139b92f803dff3a492",
   "notes": {
-    "fr": "Correctif : l'appli pouvait se fermer quand une sortie se connectait puis se déconnectait très vite (Android récent).",
-    "en": "Fix: the app could close when an output connected then disconnected very quickly (recent Android)."
+    "fr": "Scan RDM Art-Net : univers affichés dans une grille lisible, même avec 16 univers.",
+    "en": "Art-Net RDM scan: universes shown in a readable grid, even with 16 universes."
   }
 }
